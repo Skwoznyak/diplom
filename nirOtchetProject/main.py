@@ -10,27 +10,44 @@ plt.imshow(img, cmap="gray", vmin=0, vmax=255)
 plt.title("Original image")
 plt.show()
 
-N = 31
+
+def adaptive_threshold(img, N, C):
+    k = N // 2
+
+    binary = np.zeros_like(img)
+    padded_img = np.pad(img, k, mode="edge")
+
+    height, width = img.shape
+
+    for h in range(height):
+        for w in range(width):
+
+            window = padded_img[h:h+N, w:w+N]
+
+            mean_value = np.mean(window)
+
+            T = mean_value - C
+
+            if img[h, w] > T:
+                binary[h, w] = 255
+
+    return binary
+
+sizes = [3, 11, 21, 31, 51, 71]
 C = 10
 
-k = N // 2
+fig, axes = plt.subplots(2, 3, figsize=(9, 6))
 
-binary = np.zeros_like(img)
+axes = axes.flatten()
 
+for ax, N in zip(axes, sizes):
 
+    binary = adaptive_threshold(img, N, C)
 
-heigth, width = img.shape
+    ax.imshow(binary, cmap="gray", vmin=0, vmax=255)
+    ax.set_title(f"N = {N}, C = {C}")
+    ax.axis("off")
 
-for h in range(k , heigth - k):
-    for w in range(k , width - k):
-
-        window = img[h-k:h+k+1, w-k:w+k+1]
-        mean_value = np.mean(window)
-        T = mean_value - C
-        if img[h,w] > T:
-            binary[h,w] = 255
-
-
-plt.imshow(binary, cmap="gray", vmin=0, vmax=255)
-plt.title("After processing image")
+plt.tight_layout()
+plt.savefig("adaptive_window_sizes.png", dpi=300)
 plt.show()
