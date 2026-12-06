@@ -98,3 +98,30 @@ for i, T in enumerate(thresholds):
 plt.tight_layout()
 plt.savefig("sobel_thresholds.png", dpi=300)
 plt.show()
+
+Gx_cv2 = cv2.Sobel(
+    img, cv2.CV_64F, 1, 0,
+    ksize=3,
+    borderType=cv2.BORDER_REPLICATE
+)
+
+Gy_cv2 = cv2.Sobel(
+    img, cv2.CV_64F, 0, 1,
+    ksize=3,
+    borderType=cv2.BORDER_REPLICATE
+)
+
+padded_img = np.pad(img, k, mode="edge")
+
+gradient_cv2 = np.sqrt(Gx_cv2**2 + Gy_cv2**2)
+
+print("Gx equal:", np.array_equal(gradient_x, Gx_cv2))
+print("Gy equal:", np.array_equal(gradient_y, Gy_cv2))
+
+print("Magnitude equal:", np.array_equal(
+    gradient, gradient_cv2
+))
+
+print("Max difference:", np.max(
+    np.abs(gradient - gradient_cv2)
+))
