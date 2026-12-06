@@ -74,3 +74,27 @@ plt.imshow(gradient, cmap="gray")
 plt.title("Sobel gradient")
 plt.colorbar()
 plt.show()
+
+T = 50
+
+binary = np.where(gradient > T, 255, 0).astype(np.uint8)
+
+plt.imshow(binary, cmap="gray", vmin=0, vmax=255)
+plt.title(f"Sobel threshold: {T}")
+plt.show()
+
+thresholds = [10, 20, 30, 50, 80, 120]
+
+plt.figure(figsize=(12, 8))
+
+for i, T in enumerate(thresholds):
+
+    binary = np.where(gradient > T, 255, 0).astype(np.uint8)
+
+    plt.subplot(2, 3, i + 1)
+    plt.imshow(binary, cmap="gray", vmin=0, vmax=255)
+    plt.title(f"T = {T}")
+
+plt.tight_layout()
+plt.savefig("sobel_thresholds.png", dpi=300)
+plt.show()
