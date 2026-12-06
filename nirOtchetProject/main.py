@@ -47,6 +47,28 @@ for h in range(height):
         G = np.sqrt(Gx**2 + Gy**2)
         gradient[h, w] = G
 
+plt.figure(figsize=(12, 10))
+
+plt.subplot(2, 2, 1)
+plt.imshow(img, cmap="gray", vmin=0, vmax=255)
+plt.title("Original image")
+
+plt.subplot(2, 2, 2)
+plt.imshow(np.abs(gradient_x), cmap="gray")
+plt.title("Sobel Gx")
+
+plt.subplot(2, 2, 3)
+plt.imshow(np.abs(gradient_y), cmap="gray")
+plt.title("Sobel Gy")
+
+plt.subplot(2, 2, 4)
+plt.imshow(gradient, cmap="gray")
+plt.title("Sobel magnitude")
+
+plt.tight_layout()
+plt.savefig("sobel_gradients.png", dpi=300)
+plt.show()
+
 
 plt.imshow(gradient, cmap="gray")
 plt.title("Sobel gradient")
