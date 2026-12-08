@@ -20,6 +20,7 @@ bins = 9
 
 cells_y = height // cell_size
 cells_x = width // cell_size
+print('cells_x =', cells_x)
 
 histograms = np.zeros((cells_y, cells_x, bins))
 
@@ -65,6 +66,8 @@ blocks_x = cells_x - block_size + 1
 
 print(blocks_y, blocks_x)
 
+hog_features = []
+
 for h in range(blocks_y):
     for w in range(blocks_x):
 
@@ -73,3 +76,49 @@ for h in range(blocks_y):
             w:w+block_size
         ]
 
+        block_vector = block.ravel()
+
+        norm = np.sqrt(np.sum(block_vector**2))
+
+        normalized_block = block_vector / (norm + 1e-6)
+
+        hog_features.extend(normalized_block)
+
+hog_features = np.array(hog_features)
+
+print(hog_features.shape)
+
+
+# for h in range(blocks_y):
+#     for w in range(blocks_x):
+
+#         block = histograms[
+#             h:h+block_size,
+#             w:w+block_size
+#         ]
+
+#         # print("Весь блок:", block)
+#         # print("Размер блока:", block.shape)
+
+#         # print("Первая ячейка:", block[0, 0])
+#         # print("Вторая ячейка:", block[0, 1])
+#         # print("Третья ячейка:", block[1, 0])
+#         # print("Четвертая ячейка:", block[1, 1])
+
+#         # exit()
+
+#         block_vector = block.ravel()
+
+#         print(block_vector)
+#         print(block_vector.shape)
+
+#         # нормируем векторы
+#         normirovka = np.sqrt(np.sum(block_vector**2))
+#         normalized_block = block_vector / (normirovka + 1e-6)
+#         print("Before:", block_vector)
+#         print("Norm:", normirovka)
+#         print("After:", normalized_block)
+
+#         exit()
+
+# print(block.shape)
