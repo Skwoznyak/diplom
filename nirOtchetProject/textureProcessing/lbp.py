@@ -11,7 +11,6 @@ height, width = img.shape
 lbp = np.zeros_like(img)
 
 padded_img = np.pad(img, 1, mode="edge")
-
 neighbors = [
     (-1, -1),
     (-1, 0),
